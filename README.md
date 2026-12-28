@@ -1,5 +1,7 @@
 # vscpl2drv-multicast
 
+**Documentation:** [docs](docs/)
+
 VSCP Level II driver that sends and receives VSCP events over IPv4 multicast.
 It exports the standard Level II driver API (`VSCPOpen`, `VSCPClose`,
 `VSCPRead`, `VSCPWrite`, and `VSCPGetVersion`) and uses UDP datagrams for
