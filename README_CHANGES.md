@@ -5,8 +5,9 @@ Add each change under **Unreleased** when it is made. When a release is
 tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
-## v2026.12.1 - 2026-12-29
+## v2026.12.2 - 2026-12-29
 
+- vscp-multicast-peer: built on Windows again (a closing brace was missing in the Windows code that looks up the driver's exports)
 - CI: vcpkg.json for the Windows build (expat, OpenSSL, pthreads); on macOS the multicast-loopback test is left out, as multicast does not loop back on GitHub's macOS runners
 - Packages: Debian packages for amd64, arm64 and armhf, built in Debian bookworm (natively, the Raspberry Pi ones under emulation), whose Depends are the libraries the driver uses (found by dpkg-shlibdeps), not libexpat-dev and libssl-dev; they are also in the VSCP apt repository, https://apt.vscp.org. Also a tar.gz for macOS and a ZIP for Windows.
 - CI: the build workflow (.github/workflows/build.yml) bumps the patch version on each push to main and builds and tests on Linux, the Raspberry Pi, macOS and Windows; a version tag makes the release, with the changes, all packages and their checksums (`.github/workflows/release.yml`; run by hand it is a dry run)
