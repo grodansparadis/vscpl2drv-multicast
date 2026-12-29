@@ -613,7 +613,10 @@ CMulticast::loadConfig(const std::string &path)
     // Syslog. Not available on Windows, where the option is ignored.
     bool syslogIgnored = false;
     if (logging.value("syslog-enable-log", false)) {
+      // The level is checked everywhere, also on Windows where syslog is ignored
+      const auto level = logLevel(logging.value("syslog-log-level", std::string("info")));
 #ifdef _WIN32
+      (void) level;
       syslogIgnored = true;
 #else
       auto sink =
@@ -621,7 +624,7 @@ CMulticast::loadConfig(const std::string &path)
                                                         LOG_PID,
                                                         LOG_USER,
                                                         false);
-      sink->set_level(logLevel(logging.value("syslog-log-level", std::string("info"))));
+      sink->set_level(level);
       sinks.push_back(sink);
 #endif
     }
