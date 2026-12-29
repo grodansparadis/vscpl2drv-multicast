@@ -168,8 +168,11 @@ jobs:
       - name: Build
         run: cmake --build build --parallel "$(sysctl -n hw.ncpu)"
 
+      # multicast-loopback is left out: on GitHub's macOS runners multicast
+      # sent to the group does not come back to the host (the events are
+      # sent and never received). Linux and the Raspberry Pi builds run it.
       - name: Test
-        run: ctest --test-dir build --output-on-failure --timeout 300
+        run: ctest --test-dir build --output-on-failure --timeout 300 -E multicast-loopback
 
       - name: Package
         run: |
