@@ -583,6 +583,13 @@ configurationTests(Files &files)
                                          { "udp-port", collector.port() } } } };
     Handle logged{ VSCPOpen(files.put("udp-log.json", logConfig.dump()).c_str(), guid) };
     check(logged.value, "UDP log open");
+#ifdef _WIN32
+    // On Windows syslog is ignored, with a warning that comes first
+    const auto warning = collector.receive();
+    check(std::string(warning.begin(), warning.end())
+              .rfind("udp-log: syslog logging is not supported on Windows; syslog-enable-log ignored", 0) == 0,
+          "missing unsupported syslog warning");
+#endif
     const auto packet = collector.receive();
     const std::string line(packet.begin(), packet.end());
     check(line.rfind("udp-log: Multicast driver opened", 0) == 0, "UDP log message: " + line);

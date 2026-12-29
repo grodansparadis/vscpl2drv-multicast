@@ -5,8 +5,9 @@ Add each change under **Unreleased** when it is made. When a release is
 tagged, rename **Unreleased** to the version and date, and start a new
 **Unreleased** section above it.
 
-## v2026.12.3 - 2026-12-29
+## v2026.12.4 - 2026-12-29
 
+- Tests: on Windows the UDP log test first reads the warning that syslog is ignored, as in vscpl2drv-udp
 - Configuration: an invalid syslog-log-level is refused on Windows too (where syslog is ignored), as on Linux and macOS and as in vscpl2drv-udp
 - vscp-multicast-peer: built on Windows again (a closing brace was missing in the Windows code that looks up the driver's exports)
 - CI: vcpkg.json for the Windows build (expat, OpenSSL, pthreads); on macOS the multicast-loopback test is left out, as multicast does not loop back on GitHub's macOS runners
